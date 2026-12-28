@@ -4,7 +4,7 @@ const RADIUS = 40;       // px reach of one venue
 const DENSE = 6;         // venues' worth of weight that counts as "a lot"
 const EDGE = 0.25;       // weight below which a blob fades out
 const ALPHA_MIN = 0.5, ALPHA_MAX = 0.85;
-export const STOPS = ['#3b1c8c', '#b5367a', '#f08a2c', '#f7e03c'];  // low → high, shared with the legend
+export const STOPS = ['#dc2626', '#facc15', '#16a34a'];  // low → high, shared with the legend
 
 const R = RADIUS / CELL, SIDE = 2 * R + 1, KERNEL = new Float32Array(SIDE * SIDE);
 for (let y = -R; y <= R; y++) {
