@@ -1,0 +1,12 @@
+# Claude
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+.mcp.json
+
+# Real data (only venues.sample.jsonl is public)
+venues.jsonl
+coffeeshops*.jsonl
+
+.env
+*.code-workspace

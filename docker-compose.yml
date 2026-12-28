@@ -1,0 +1,16 @@
+services:
+  web:
+    image: nginx:1.27-alpine
+    ports:
+      - "${BIND_ADDR:-127.0.0.1}:8080:80"
+    volumes:
+      - ./web:/srv/web:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./config.json:/srv/data/config.json:ro
+      # Fails at start if venues.jsonl is missing, instead of creating a folder with that name.
+      - type: bind
+        source: ./venues.jsonl
+        target: /srv/data/venues.jsonl
+        read_only: true
+        bind:
+          create_host_path: false

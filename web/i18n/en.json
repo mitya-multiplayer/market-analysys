@@ -1,0 +1,14 @@
+{
+  "title": "Market Analysis",
+  "heatmap": "Heat map",
+  "rating": "Rating",
+  "ratingCount": "Number of ratings",
+  "popularity": "Popularity",
+  "none": "None",
+  "showVenues": "Show venues",
+  "categories": "Categories",
+  "awards": "Awards",
+  "madeBy": "Made by",
+  "author": "Mitya Kukharev",
+  "loadError": "Could not load venues.jsonl. Put the data file in the project root and restart the service (see README)."
+}

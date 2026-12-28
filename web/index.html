@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Market Analysis</title>
+  <!-- config.json doubles as the web app manifest: its "name" is the home-screen name. -->
+  <link rel="manifest" href="config.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1 id="title" data-i18n="title">Market Analysis</h1>
+    <select id="lang" aria-label="Language"></select>
+  </header>
+  <main>
+    <div id="controls">
+      <label for="layer" data-i18n="heatmap"></label>
+      <select id="layer"></select>
+      <div id="legend"><span id="lo"></span><i id="bar"></i><span id="hi"></span></div>
+      <label class="check"><input type="checkbox" id="pins" checked><span data-i18n="showVenues"></span></label>
+    </div>
+    <div id="map"></div>
+    <p id="error" data-i18n="loadError" hidden></p>
+  </main>
+  <footer>
+    <span data-i18n="madeBy"></span>
+    <a href="https://t.me/kd10000" target="_blank" rel="noopener" data-i18n="author"></a>
+  </footer>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
