@@ -54,8 +54,15 @@ async function main() {
   addPopularity(venues);
 
   const map = L.map('map');
-  const attribution = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution }).addTo(map);
+  const attribution = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, '
+    + '&copy; <a href="https://carto.com/attributions/">CARTO</a>';
+  const key = (await (await fetch('carto.key')).text()).trim();
+  const tiles = (style, options) => L.tileLayer(
+    `https://basemaps.cartocdn.com/rastertiles/${style}/{z}/{x}/{y}{r}.png?key=${key}`,
+    { maxNativeZoom: 18, maxZoom: 19, ...options }).addTo(map);
+  map.createPane('labels').style.cssText = 'z-index: 450; pointer-events: none';  // above the heat, below the pins
+  tiles('light_nolabels', { attribution });
+  tiles('light_only_labels', { pane: 'labels' });
   map.fitBounds(L.latLngBounds(venues.map(v => v.latlng)), { padding: [16, 16] });
 
   const heat = new HeatLayer(), pins = createPins(map, venues, popup), layerSelect = $('layer');

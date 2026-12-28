@@ -5,19 +5,22 @@ individual venues. It is a static web page: the browser loads a data file and dr
 
 ## Quick start
 
-**A data file named `venues.jsonl` must exist in the project root before the service starts.** To try the service
-with the bundled test data, copy the sample:
+**Two files must exist in the project root before the service starts:** the data file `venues.jsonl`, and
+`carto.key`, a text file holding only the API key for the map tiles. The key is free and requested by e-mail at
+<https://carto.com/basemaps/apikey/>. To try the service with the bundled test data, copy the sample:
 
 ```sh
 cp venues.sample.jsonl venues.jsonl
+echo YOUR_KEY > carto.key
 docker compose up
 ```
 
-Then open <http://localhost:8080>. Docker refuses to start the service if `venues.jsonl` is missing.
+Then open <http://localhost:8080>. Docker refuses to start the service if either file is missing. With a wrong
+key every map tile reads "API key required". Both files are git-ignored.
 
 The service listens on `127.0.0.1` only. To open it from another device on the same network (a phone, for
 example), start it with `BIND_ADDR=0.0.0.0` and browse to `http://<this computer's IP>:8080`. Note that the
-browser downloads the whole data file, so anyone who can open the service can read the data.
+browser downloads the whole data file and the key, so anyone who can open the service can read both.
 
 ## Data format
 
@@ -104,5 +107,6 @@ venues.sample.jsonl              test data
 web/                             the page: index.html, style.css, icons, js/, i18n/
 ```
 
-Map tiles © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors; the map is drawn with
-[Leaflet](https://leafletjs.com).
+Map tiles © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ©
+[CARTO](https://carto.com/attributions/) (Positron style, with place names drawn above the heat layer so they
+stay readable); the map is drawn with [Leaflet](https://leafletjs.com).

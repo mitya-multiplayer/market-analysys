@@ -10,3 +10,6 @@ coffeeshops*.jsonl
 
 .env
 *.code-workspace
+
+# Map tile API key
+carto.key
