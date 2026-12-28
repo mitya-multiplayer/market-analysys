@@ -2,8 +2,7 @@
 const CELL = 4;          // px per grid cell
 const RADIUS = 40;       // px reach of one venue
 const DENSE = 6;         // venues' worth of weight that counts as "a lot"
-const EDGE = 0.25;       // weight below which a blob fades out
-const ALPHA_MIN = 0.5, ALPHA_MAX = 0.85;
+const ALPHA_MAX = 0.85;  // opacity at DENSE and above; rises linearly from 0
 export const STOPS = ['#dc2626', '#facc15', '#16a34a'];  // low → high, shared with the legend
 
 const R = RADIUS / CELL, SIDE = 2 * R + 1, KERNEL = new Float32Array(SIDE * SIDE);
@@ -66,8 +65,7 @@ export const HeatLayer = L.Layer.extend({
       const n = density[i];
       if (!n) continue;
       const t = Math.min(1, Math.max(0, (sum[i] / n - this._lo) / span)), c = Math.round(t * 255) * 4;
-      const alpha = n < EDGE ? ALPHA_MIN * n / EDGE
-        : ALPHA_MIN + (ALPHA_MAX - ALPHA_MIN) * Math.min(1, (n - EDGE) / (DENSE - EDGE));
+      const alpha = ALPHA_MAX * Math.min(1, n / DENSE);
       px.set([PALETTE[c], PALETTE[c + 1], PALETTE[c + 2], alpha * 255], i * 4);
     }
     ctx.putImageData(image, 0, 0);
