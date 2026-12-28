@@ -47,7 +47,9 @@ never gets into the repository.
 
 Color shows the value (red = low, yellow = middle, green = high), averaged over nearby venues. The two ends of
 the scale are the 5th and 95th percentile of the loaded file and are printed on the legend. Opacity shows how
-many venues are nearby: transparent where there are none, rising evenly to 0.85 where there are many.
+many venues are nearby: `0.85 × n / (n + 1)`, where `n` is the venue count weighted by distance. A lone venue
+is drawn at half strength at its centre and opacity levels off toward 0.85, so sparse areas stay readable. The
+constants are `ALPHA_MAX` and `HALF` in [web/js/heat.js](web/js/heat.js).
 
 - **Rating** — the venue's rating. Venues without a rating are left out.
 - **Number of ratings** — `rating_count`; null counts as 0.
